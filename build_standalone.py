@@ -12,7 +12,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist" / "TimeTracker"
-APP_NAME = "TimeTracker"
 
 
 def main() -> None:
@@ -20,15 +19,20 @@ def main() -> None:
         [sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", str(ROOT / "time_tracker.spec")],
         cwd=ROOT,
     )
-    executable = DIST / APP_NAME
+    executable = DIST / executable_name()
     if not executable.exists():
         raise SystemExit(f"Build finished, but {executable} was not created.")
-    executable.chmod(executable.stat().st_mode | stat.S_IEXEC)
-    write_launcher(executable)
+    if os.name != "nt":
+        executable.chmod(executable.stat().st_mode | stat.S_IEXEC)
+        write_linux_launcher(executable)
     print(f"Standalone app: {executable}")
 
 
-def write_launcher(executable: Path) -> None:
+def executable_name() -> str:
+    return "TimeTracker.exe" if os.name == "nt" else "TimeTracker"
+
+
+def write_linux_launcher(executable: Path) -> None:
     launcher = DIST / "Time Tracker.desktop"
     launcher.write_text(
         "\n".join(

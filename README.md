@@ -1,11 +1,14 @@
 # Simple Time Tracker
 
-A lightweight standalone desktop time tracker. It opens its own window and does not use a browser.
+A standalone desktop time tracker. Open the built app and it runs in its own window, with no browser and no terminal.
+
+## Build the app
 
 ```bash
-python3 time_tracker.py
+python3 -m pip install -r requirements.txt
+python3 build_standalone.py
 ```
 
-Python 3 with tkinter is required. Records are saved locally in the user data folder, and only when a task, category, or work day changes.
+Then open `dist/TimeTracker/TimeTracker`. On Linux, a Time Tracker launcher is also added to the application menu.
 
-The work-day clock starts when the app is opened and stops when **End day** is clicked.
+Records are saved locally in the user data folder, and only when a task, category, or work day changes. The work-day clock starts when the app is opened and stops when **End day** is clicked.

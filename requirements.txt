@@ -1,1 +1,3 @@
-# Standard library only. The desktop window uses tkinter, which ships with Python.
+# The finished app does not need extra packages.
+# PyInstaller is only used to build the windowed standalone app.
+pyinstaller>=6.0
